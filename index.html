@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoraggio Competenze e Fondi - Territorio e Ambiente</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 30px; background: #f4f7f6; color: #333; }
+        h1 { color: #1a5276; border-bottom: 3px solid #1a5276; padding-bottom: 10px; margin-bottom: 5px; }
+        .subtitle { font-size: 0.9em; color: #666; margin-bottom: 30px; }
+
+        /* --- STILE GRAFICO (Barre di avanzamento) --- */
+        .dashboard-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 40px; border: 1px solid #e1e1e1; }
+        .dashboard-title { margin-top: 0; color: #2c3e50; font-size: 1.2em; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        
+        .progress-item { margin-bottom: 15px; }
+        .progress-labels { display: flex; justify-content: space-between; font-size: 0.85em; margin-bottom: 5px; font-weight: bold; color: #555; }
+        .progress-track { background-color: #e9ecef; border-radius: 10px; height: 20px; width: 100%; overflow: hidden; position: relative; }
+        .progress-fill { background-color: #3498db; height: 100%; width: 0%; border-radius: 10px; transition: width 1s ease-in-out; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75em; }
+        
+        .fill-warning { background-color: #f39c12; }
+        .fill-danger { background-color: #e74c3c; }
+
+        /* --- TABS --- */
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #ccc; }
+        .tab-button { padding: 12px 24px; cursor: pointer; border: none; background: #ddd; margin-right: 5px; border-radius: 5px 5px 0 0; font-weight: bold; transition: 0.3s; }
+        .tab-button.active { background: #1a5276; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* --- CARDS --- */
+        .card { background: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-left: 8px solid #1a5276; }
+        
+        .tag-container { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+        .amount-tag { background: #27ae60; color: white; padding: 5px 12px; border-radius: 4px; font-size: 0.9em; font-weight: bold; min-width: 140px; text-align: center; }
+        .info-tag { background: #d4e6f1; color: #1a5276; padding: 5px 12px; border-radius: 4px; font-size: 0.85em; font-weight: bold; border: 1px solid #1a5276; }
+
+        .deadline-box { background-color: #fadbd8; color: #c0392b; padding: 10px 15px; border-radius: 5px; font-weight: bold; margin-top: 5px; margin-bottom: 15px; border-left: 5px solid #c0392b; display: flex; justify-content: space-between; align-items: center; }
+        .deadline-date { font-size: 0.9em; color: #922b21; }
+
+        .legal-text { background: #f9f9f9; padding: 15px; border-left: 3px solid #1a5276; font-style: italic; font-size: 0.9em; margin: 10px 0; color: #444; line-height: 1.5; text-align: justify; }
+        .ref-note { font-size: 0.9em; color: #555; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Monitoraggio L.R. 1/2026 - Assessore Territorio e Ambiente</h1>
+    <p class="subtitle">Simulazione data odierna: <strong>21/01/2026</strong> | Data entrata in vigore legge: <strong>09/01/2026</strong></p>
+
+    <div class="dashboard-container">
+        <h3 class="dashboard-title">📊 Cruscotto Visivo Scadenze</h3>
+        
+        <div class="progress-item">
+            <div class="progress-labels">
+                <span>Specie Invasive & Spiagge (90 gg)</span>
+                <span>Scadenza: 09/04/2026</span>
+            </div>
+            <div class="progress-track">
+                <div id="bar1" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-labels">
+                <span>Accordo Porto Giardini Naxos (90 gg)</span>
+                <span>Scadenza: 09/04/2026</span>
+            </div>
+            <div class="progress-track">
+                <div id="bar2" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-labels">
+                <span>Tariffe Autorizzazioni Ambientali (180 gg)</span>
+                <span>Scadenza: 08/07/2026</span>
+            </div>
+            <div class="progress-track">
+                <div id="bar3" class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab(event, 'scadenze')">Scadenze Decreti e Fondi</button>
+        <button class="tab-button" onclick="openTab(event, 'altre')">Altre Competenze e Stanziamenti</button>
+    </div>
+
+    <div id="scadenze" class="tab-content active">
+        
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">€ 50.000,00</span>
+                <span class="info-tag">DECRETO ATTUATIVO</span>
+            </div>
+            <h2>Art. 14, comma 2 - Cabina di regia specie invasive</h2>
+            
+            <div class="deadline-box">
+                <span>⚠️ SCADENZA: <span id="days1"></span> GIORNI RIMANENTI</span>
+                <span class="deadline-date">Entro il 09/04/2026 (90 gg)</span>
+            </div>
+
+            <div class="legal-text">
+                "La cabina di regia è composta da soggetti di comprovata esperienza e professionalità nel settore... Con decreto dell’Assessore regionale per il territorio e l’ambiente, da adottarsi entro novanta giorni dalla data di entrata in vigore della presente legge, sono definiti la composizione, le modalità di funzionamento e i compiti operativi della cabina di regia."
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">€ 5.000.000,00</span>
+                <span class="info-tag">DECRETO ATTUATIVO</span>
+            </div>
+            <h2>Art. 49, comma 2 - Valorizzazione spiagge libere</h2>
+
+            <div class="deadline-box">
+                <span>⚠️ SCADENZA: <span id="days2"></span> GIORNI RIMANENTI</span>
+                <span class="deadline-date">Entro il 09/04/2026 (90 gg)</span>
+            </div>
+
+            <div class="legal-text">
+                "Con decreto dell’Assessore regionale per il territorio e l’ambiente, da adottarsi entro novanta giorni dalla data di entrata in vigore della presente legge, sono stabiliti i criteri e le modalità per l’assegnazione delle risorse ai comuni costieri, sulla base di progetti volti al miglioramento dei servizi, alla sostenibilità ambientale e all’incremento degli standard qualitativi delle spiagge libere attrezzate."
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">€ 11.000.000,00</span>
+                <span class="info-tag">CONCERTO TRA AMMINISTRAZIONI</span>
+            </div>
+            <h2>Art. 54, comma 2 - Accordo Porto Giardini Naxos</h2>
+
+            <div class="deadline-box">
+                <span>⚠️ SCADENZA: <span id="days3"></span> GIORNI RIMANENTI</span>
+                <span class="deadline-date">Entro il 09/04/2026 (90 gg)</span>
+            </div>
+
+            <div class="legal-text">
+                "...l’Assessore regionale per i beni culturali e l’identità siciliana, di concerto con l’Assessore regionale per le infrastrutture e la mobilità e con l’Assessore regionale per il territorio e l’ambiente, approva lo schema di accordo tra pubbliche amministrazioni ai sensi dell’articolo 15 della legge 7 agosto 1990, n. 241 e successive modificazioni, da stipulare tra i medesimi Assessorati regionali, il comune di Taormina, il comune di Giardini Naxos e il parco archeologico di Naxos e Taormina..."
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">N.D.</span>
+                <span class="info-tag">INTESA TARIFFE</span>
+            </div>
+            <h2>Art. 55, comma 7 - Tariffe Autorizzazioni Ambientali</h2>
+
+            <div class="deadline-box">
+                <span>⚠️ SCADENZA: <span id="days4"></span> GIORNI RIMANENTI</span>
+                <span class="deadline-date">Entro il 08/07/2026 (180 gg)</span>
+            </div>
+
+            <div class="legal-text">
+                "Al comma 3 dell’articolo 91 della legge regionale 7 maggio 2015, n. 9 e successive modificazioni... le parole “come da seguente allegato” sono sostituite dalle parole “con decreto dell’Assessore regionale per il territorio e l’ambiente d’intesa con l’Assessore regionale per l’economia da emanarsi, previo parere della competente commissione legislativa dell’Assemblea regionale siciliana, entro 180 giorni dalla data di entrata in vigore della presente legge..."
+            </div>
+            <p class="ref-note"><strong>Nota:</strong> Modifica delle tariffe per le procedure di competenza regionale (VIA, VAS, VINCA) modificando la L.R. 9/2015.</p>
+        </div>
+    </div>
+
+    <div id="altre" class="tab-content">
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">€ 15.000.000,00</span>
+                <span class="info-tag">PARERE CONSULTIVO</span>
+            </div>
+            <h2>Art. 5, comma 9 - Incentivi edili e transizione energetica</h2>
+            <div class="legal-text">
+                "Con decreto del Presidente della Regione, su proposta dell’Assessore regionale per le infrastrutture e la mobilità, di concerto con l’Assessore regionale per l’economia, sentito l’Assessore regionale per il territorio e l’ambiente e previo parere della competente commissione legislativa dell’Assemblea regionale siciliana, sono definite le modalità attuative..."
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">€ 5.000.000,00</span>
+                <span class="info-tag">RIFERIMENTO AERCA</span>
+            </div>
+            <h2>Art. 50, comma 1 - Rigenerazione aree a rischio ambientale</h2>
+            <div class="legal-text">
+                "...5.000 migliaia di euro per l’esercizio finanziario 2026 (Missione 9, Programma 8, capitolo 150056) da ripartire tra i comuni dell’area a elevato rischio di crisi ambientale (AERCA), dichiarata con decreto dell’Assessore regionale per il territorio e l’ambiente 11 luglio 2005, n. 189..."
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tag-container">
+                <span class="amount-tag">€ 1.500.000,00</span>
+                <span class="info-tag">RIFERIMENTO AERCA</span>
+            </div>
+            <h2>Art. 56, comma 7 - Contributi comuni zone critiche</h2>
+            <div class="legal-text">
+                "Per le finalità di cui all’articolo 29 della legge regionale 30 gennaio 2025, n. 3 è autorizzata, per l’esercizio finanziario 2026, la spesa di 1.500 migliaia di euro da destinare ai comuni ricadenti nelle aree di elevato rischio di crisi ambientale (AERCA) di cui al decreto dell’Assessore regionale per il territorio e per l’ambiente 4 settembre 2002, n. 50..."
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].className = tabcontent[i].className.replace(" active", ""); }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+            document.getElementById(tabName).className += " active";
+            evt.currentTarget.className += " active";
+        }
+
+        const entryDate = new Date('2026-01-09');
+        const today = new Date(); 
+        
+        function calcRemaining(days) {
+            const deadline = new Date(entryDate);
+            deadline.setDate(entryDate.getDate() + days);
+            const diff = deadline - today;
+            const res = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            return res > 0 ? res : "SCADUTO";
+        }
+
+        function updateProgressBar(elementId, durationInDays) {
+            const deadline = new Date(entryDate);
+            deadline.setDate(entryDate.getDate() + durationInDays);
+            const totalDuration = deadline - entryDate;
+            const elapsed = today - entryDate;
+            
+            let percentage = (elapsed / totalDuration) * 100;
+            if (percentage > 100) percentage = 100;
+            if (percentage < 0) percentage = 0;
+
+            const bar = document.getElementById(elementId);
+            bar.style.width = percentage + "%";
+            bar.innerText = Math.round(percentage) + "% Trascorso";
+
+            if (percentage > 75) { bar.classList.add('fill-danger'); } 
+            else if (percentage > 50) { bar.classList.add('fill-warning'); }
+        }
+
+        // Init
+        document.getElementById('days1').innerText = calcRemaining(90);
+        document.getElementById('days2').innerText = calcRemaining(90);
+        document.getElementById('days3').innerText = calcRemaining(90);
+        document.getElementById('days4').innerText = calcRemaining(180);
+
+        setTimeout(() => {
+            updateProgressBar('bar1', 90);
+            updateProgressBar('bar2', 90);
+            updateProgressBar('bar3', 180);
+        }, 500);
+    </script>
+</body>
+</html>
