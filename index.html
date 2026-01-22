@@ -51,7 +51,7 @@
         
         <div class="progress-item">
             <div class="progress-labels">
-                <span>Specie Invasive & Spiagge (90 gg)</span>
+                <span>1. Cabina Regia Specie Invasive (90 gg)</span>
                 <span>Scadenza: 09/04/2026</span>
             </div>
             <div class="progress-track">
@@ -61,7 +61,7 @@
 
         <div class="progress-item">
             <div class="progress-labels">
-                <span>Accordo Porto Giardini Naxos (90 gg)</span>
+                <span>2. Valorizzazione Spiagge Libere (90 gg)</span>
                 <span>Scadenza: 09/04/2026</span>
             </div>
             <div class="progress-track">
@@ -71,15 +71,24 @@
 
         <div class="progress-item">
             <div class="progress-labels">
-                <span>Tariffe Autorizzazioni Ambientali (180 gg)</span>
-                <span>Scadenza: 08/07/2026</span>
+                <span>3. Accordo Porto Giardini Naxos (90 gg)</span>
+                <span>Scadenza: 09/04/2026</span>
             </div>
             <div class="progress-track">
                 <div id="bar3" class="progress-fill"></div>
             </div>
         </div>
-    </div>
 
+        <div class="progress-item">
+            <div class="progress-labels">
+                <span>4. Tariffe Autorizzazioni Ambientali (180 gg)</span>
+                <span>Scadenza: 08/07/2026</span>
+            </div>
+            <div class="progress-track">
+                <div id="bar4" class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
     <div class="tabs">
         <button class="tab-button active" onclick="openTab(event, 'scadenze')">Scadenze Decreti e Fondi</button>
         <button class="tab-button" onclick="openTab(event, 'altre')">Altre Competenze e Stanziamenti</button>
@@ -141,7 +150,7 @@
         <div class="card">
             <div class="tag-container">
                 <span class="amount-tag">N.D.</span>
-                <span class="info-tag">TARIFFE</span>
+                <span class="info-tag">INTESA TARIFFE</span>
             </div>
             <h2>Art. 55, comma 7 - Tariffe Autorizzazioni Ambientali</h2>
 
@@ -241,7 +250,8 @@
         setTimeout(() => {
             updateProgressBar('bar1', 90);
             updateProgressBar('bar2', 90);
-            updateProgressBar('bar3', 180);
+            updateProgressBar('bar3', 90);
+            updateProgressBar('bar4', 180);
         }, 500);
     </script>
 </body>
